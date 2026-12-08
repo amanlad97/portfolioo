@@ -94,40 +94,40 @@ export const experience = [
 
 export const skills = {
   ai: [
-    { name: "Azure AI Foundry / AI Agents", level: 85 },
-    { name: "LLM Evals", level: 85 },
-    { name: "Claude Code / Context7 MCP", level: 90 },
-    { name: "Figma MCP", level: 85 },
+    "Azure AI Foundry / AI Agents",
+    "LLM Evals",
+    "Claude Code / Context7 MCP",
+    "Figma MCP",
   ],
   devops: [
-    { name: "Azure DevOps CI/CD", level: 90 },
-    { name: "Expo EAS Build & Releases", level: 85 },
-    { name: "Docker / Azure Container Apps", level: 85 },
-    { name: "Nginx", level: 70 },
+    "Azure DevOps CI/CD",
+    "Expo EAS Build & Releases",
+    "Docker / Azure Container Apps",
+    "Nginx",
   ],
   languages: [
-    { name: "TypeScript", level: 90 },
-    { name: "JavaScript (ES6+)", level: 95 },
-    { name: "Go", level: 75 },
-    { name: "SQL", level: 75 },
+    "TypeScript",
+    "JavaScript (ES6+)",
+    "Go",
+    "SQL",
   ],
   frontend: [
-    { name: "React Native / Expo", level: 90 },
-    { name: "React", level: 95 },
-    { name: "Next.js", level: 80 },
-    { name: "Storybook / Material UI", level: 85 },
+    "React Native / Expo",
+    "React",
+    "Next.js",
+    "Storybook / Material UI",
   ],
   backend: [
-    { name: "GraphQL", level: 90 },
-    { name: "Node.js / Express", level: 85 },
-    { name: "PostgreSQL / Prisma", level: 80 },
-    { name: "WebSockets", level: 80 },
+    "GraphQL",
+    "Node.js / Express",
+    "PostgreSQL / Prisma",
+    "WebSockets",
   ],
   monitoring: [
-    { name: "Dynatrace", level: 85 },
-    { name: "OpenTelemetry", level: 80 },
-    { name: "Grafana Faro", level: 80 },
-    { name: "Cert Pinning / PKCE (Keycloak)", level: 80 },
+    "Dynatrace",
+    "OpenTelemetry",
+    "Grafana Faro",
+    "Cert Pinning / PKCE (Keycloak)",
   ],
 };
 
@@ -158,9 +158,9 @@ export const projects = [
     description:
       "A full-stack collaborative drawing application enabling multiple users to create on a shared canvas in real-time. Features room-based synchronization, low-latency WebSocket communication, and JWT-based authentication.",
     features: [
-      { icon: "🎨", text: "Real-time Collaboration" },
-      { icon: "🔐", text: "JWT Authentication" },
-      { icon: "⚡", text: "WebSocket Sync" },
+      "Real-time collaboration",
+      "JWT authentication",
+      "WebSocket sync",
     ],
     techStack: [
       "Express",
@@ -178,9 +178,9 @@ export const projects = [
     description:
       "A full-stack carpooling web application with integrated payment processing, real-time maps, and instant notifications. Won 2nd place at TechMania 2023.",
     features: [
-      { icon: "🗺️", text: "Google Maps Integration" },
-      { icon: "💳", text: "Razorpay Payments" },
-      { icon: "📱", text: "SMS Notifications" },
+      "Google Maps integration",
+      "Razorpay payments",
+      "SMS notifications",
     ],
     techStack: [
       "Firebase",
@@ -190,22 +190,21 @@ export const projects = [
       "Fast2SMS",
     ],
     link: "https://www.linkedin.com/feed/update/urn:li:activity:7092902271910387712/",
-    award: "2nd Place - TechMania 2023",
+    award: "2nd place, TechMania 2023",
   },
 ];
 
 export const stats = [
-  { icon: "🤖", value: "95%", label: "AI Agent Accuracy (3,000 Evals)" },
-  { icon: "⚡", value: "95%", label: "Bundle Size Reduction" },
-  { icon: "🚀", value: "50→30 min", label: "App Build Time" },
-  { icon: "🎨", value: "Days→Hours", label: "Screen Builds with AI" },
+  { value: "95%", label: "Triage agent accuracy over 3,000 evals", highlight: true },
+  { value: "−95%", label: "Initial web bundle size" },
+  { value: "30 min", label: "App build time, down from 50 min" },
+  { value: "Hours", label: "Screen builds with AI tooling, down from 4–5 days" },
 ];
 
 export const navItems = [
-  { id: "home", label: "home", icon: "~" },
-  { id: "about", label: "about", icon: "/" },
-  { id: "experience", label: "exp", icon: ">" },
-  { id: "skills", label: "skills", icon: "#" },
-  { id: "projects", label: "projects", icon: "$" },
-  { id: "contact", label: "contact", icon: "@" },
+  { id: "about", label: "About" },
+  { id: "experience", label: "Experience" },
+  { id: "skills", label: "Skills" },
+  { id: "projects", label: "Projects" },
+  { id: "contact", label: "Contact" },
 ];

@@ -1,75 +1,54 @@
-"use client";
-
-import { useInView } from "@/hooks/useInView";
+import Section from "@/components/ui/Section";
 import { objective, education, stats } from "@/data/portfolio";
 
 export default function About() {
-  const { ref, isVisible } = useInView();
-
   return (
-    <section
-      id="about"
-      ref={ref}
-      className={`min-h-screen px-4 py-20 max-w-5xl mx-auto section-animate ${isVisible ? "visible" : ""}`}
-    >
-      {/* Section Header */}
-      <div className="flex items-center gap-4 mb-12">
-        <span className="font-mono text-cyan-500 font-semibold">01</span>
-        <h2 className="text-2xl md:text-3xl font-bold gradient-text">About Me</h2>
-        <div className="flex-1 h-px bg-gradient-to-r from-[var(--glass-border)] to-transparent" />
-      </div>
-
-      {/* Content Grid */}
-      <div className="grid lg:grid-cols-[1.5fr_1fr] gap-6 sm:gap-8 mb-8 sm:mb-12">
-        {/* About Text */}
-        <div className="glass-card p-5 sm:p-6 relative overflow-hidden">
-          <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-cyan-500 via-cyan-400 to-teal-400" />
-          <p className="text-base sm:text-lg text-[var(--text-primary)] mb-4">
-            I&apos;m a <strong>Full Stack + DevOps Engineer</strong> with 3+ years of experience
-            shipping production web and mobile apps. Currently working at{" "}
-            <strong>BBD Software</strong> in Pune, India.
+    <Section id="about" number="01" title="About">
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+        <div className="space-y-4 rounded-2xl border border-line bg-card p-6">
+          <p className="text-lg leading-7 text-fg">
+            I&apos;m a Full Stack + DevOps Engineer with 3+ years of experience shipping production
+            web and mobile apps, currently at BBD Software in Pune, India.
           </p>
-          <p className="text-sm sm:text-base text-[var(--text-secondary)] mb-4">{objective}</p>
-          <p className="text-sm sm:text-base text-[var(--text-secondary)]">
+          <p className="text-[15px] leading-6 text-fg-2">{objective}</p>
+          <p className="text-[15px] leading-6 text-fg-2">
             I like owning things end to end: from the first commit of a monorepo to the pipeline
             that signs and ships it to the app stores, and the AI agent that triages what breaks in
             production.
           </p>
         </div>
 
-        {/* Stats Grid */}
-        <div className="grid grid-cols-2 gap-3 sm:gap-4">
-          {stats.map((stat, index) => (
-            <div key={index} className="glass-card p-4 sm:p-5 text-center">
-              <div className="text-xl sm:text-2xl mb-2">{stat.icon}</div>
-              <div className="text-2xl sm:text-3xl font-bold gradient-text">{stat.value}</div>
-              <div className="text-xs sm:text-sm text-[var(--text-muted)] mt-1">{stat.label}</div>
+        <dl className="grid grid-cols-2 gap-3">
+          {stats.map((stat) => (
+            <div key={stat.label} className="flex flex-col justify-between gap-4 rounded-2xl border border-line bg-card p-5">
+              <dd
+                className={`text-[28px] font-medium leading-none tracking-[-0.01em] tabular-nums ${
+                  stat.highlight ? "text-accent" : "text-fg"
+                }`}
+              >
+                {stat.value}
+              </dd>
+              <dt className="text-sm leading-5 text-fg-2">{stat.label}</dt>
             </div>
           ))}
-        </div>
+        </dl>
       </div>
 
-      {/* Education */}
-      <div>
-        <h3 className="flex items-center gap-2 text-lg sm:text-xl font-semibold mb-4">
-          <span>🎓</span>
-          Education
-        </h3>
-        <div className="glass-card p-5 sm:p-6">
-          <div className="flex flex-col sm:flex-row sm:justify-between gap-2 mb-2">
-            <span className="font-semibold text-[var(--text-primary)] text-sm sm:text-base">{education.degree}</span>
-            <span className="font-mono text-xs sm:text-sm text-cyan-500">{education.duration}</span>
+      <div className="mt-12">
+        <h3 className="mb-4 text-[15px] font-medium text-fg">Education</h3>
+        <div className="flex flex-col gap-2 rounded-2xl border border-line bg-card p-6 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
+          <div>
+            <p className="text-[15px] font-medium text-fg">{education.degree}</p>
+            <p className="mt-1 text-sm text-fg-2">{education.school}</p>
           </div>
-          <div className="text-sm sm:text-base text-[var(--text-secondary)] mb-3">{education.school}</div>
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="text-[var(--text-muted)] text-xs sm:text-sm">CGPA:</span>
-            <span className="font-mono font-semibold text-sm sm:text-base">{education.cgpa}</span>
-            <span className="px-3 py-1 bg-green-500/15 border border-green-500/30 rounded-full text-xs text-green-500">
-              Grade {education.grade}
-            </span>
+          <div className="font-mono text-xs leading-5 text-muted sm:text-right">
+            <p>{education.duration}</p>
+            <p className="tabular-nums">
+              CGPA {education.cgpa} · Grade {education.grade}
+            </p>
           </div>
         </div>
       </div>
-    </section>
+    </Section>
   );
 }

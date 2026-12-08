@@ -4,18 +4,12 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-[var(--glass-border)] mt-12 sm:mt-16 py-6 sm:py-8 px-4">
-      <div className="max-w-5xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-3 sm:gap-4 text-xs sm:text-sm text-[var(--text-muted)]">
-        <div className="flex items-center gap-2 sm:gap-3">
-          <span className="font-semibold text-[var(--text-secondary)]">{personalInfo.name}</span>
-          <span className="opacity-30">•</span>
-          <span>{personalInfo.location}</span>
-        </div>
-        <div className="flex items-center gap-2 sm:gap-3">
-          <span>Built with passion</span>
-          <span className="opacity-30">•</span>
-          <span>© {currentYear}</span>
-        </div>
+    <footer className="border-t border-line">
+      <div className="mx-auto flex max-w-[1120px] flex-col gap-2 px-6 py-8 font-mono text-xs text-muted sm:flex-row sm:justify-between md:px-8">
+        <p>
+          {personalInfo.name} · {personalInfo.location}
+        </p>
+        <p className="tabular-nums">© {currentYear}</p>
       </div>
     </footer>
   );

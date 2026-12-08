@@ -1,161 +1,136 @@
-"use client";
-
-import { useEffect, useState } from "react";
 import Image from "next/image";
 import { personalInfo } from "@/data/portfolio";
 
-export default function Hero() {
-  const [typedText, setTypedText] = useState("");
-  const [showOutput, setShowOutput] = useState(false);
-  const command = "whoami";
+const whoami = [
+  ["name", personalInfo.name],
+  ["role", personalInfo.role],
+  ["location", personalInfo.location],
+  ["experience", personalInfo.experience],
+];
 
-  useEffect(() => {
-    let i = 0;
-    const typeInterval = setInterval(() => {
-      setTypedText(command.slice(0, i + 1));
-      i++;
-      if (i >= command.length) {
-        clearInterval(typeInterval);
-        setTimeout(() => setShowOutput(true), 300);
-      }
-    }, 100);
+const focus = ["React Native", "TypeScript", "Azure DevOps", "AI Agents"];
 
-    return () => clearInterval(typeInterval);
-  }, []);
+// Quality gates from the Azure DevOps pipelines described in Experience
+const stages = [
+  { name: "secret scan" },
+  { name: "lint" },
+  { name: "typecheck" },
+  { name: "audit" },
+  { name: "expo doctor" },
+  { name: "eas build", meta: "30m", was: "50m" },
+];
 
+function Terminal() {
   return (
-    <section id="home" className="min-h-screen flex flex-col justify-center items-center text-center px-4 py-16 sm:py-20 relative">
-      <div className="max-w-3xl w-full">
-        {/* Avatar */}
-        <div className="mb-6 sm:mb-8">
-          <div className="relative w-[200px] h-[200px] sm:w-[240px] sm:h-[240px] md:w-[280px] md:h-[280px] mx-auto">
-            <div className="absolute -inset-1 rounded-full bg-gradient-to-r from-cyan-500 via-cyan-400 to-teal-400 rotate-ring" />
-            <div className="absolute inset-0 rounded-full bg-[var(--bg-primary)]" />
+    <div className="overflow-hidden rounded-2xl border border-line bg-card">
+      <div className="flex h-10 items-center border-b border-line bg-bg-deep/60 px-4">
+        <div className="flex gap-2" aria-hidden="true">
+          <span className="h-3 w-3 rounded-full border border-line-strong" />
+          <span className="h-3 w-3 rounded-full border border-line-strong" />
+          <span className="h-3 w-3 rounded-full border border-line-strong" />
+        </div>
+        <span className="flex-1 pr-14 text-center font-mono text-xs text-muted">aman@portfolio: ~</span>
+      </div>
+
+      <div className="p-5 font-mono text-xs leading-5 sm:p-6 sm:text-[13px]">
+        <p className="text-fg">
+          <span className="text-accent">❯</span> whoami
+        </p>
+        <dl className="mt-2 grid grid-cols-[88px_1fr] gap-x-4 gap-y-1 sm:grid-cols-[96px_1fr]">
+          {whoami.map(([k, v]) => (
+            <div key={k} className="contents">
+              <dt className="text-muted">{k}</dt>
+              <dd className="text-fg">{v}</dd>
+            </div>
+          ))}
+          <dt className="text-muted">focus</dt>
+          <dd className="text-fg-2">{focus.join(" · ")}</dd>
+        </dl>
+
+        <p className="mt-6 text-fg">
+          <span className="text-accent">❯</span> pipeline status --latest
+        </p>
+        <ul className="mt-2 space-y-1">
+          {stages.map((s) => (
+            <li key={s.name} className="grid grid-cols-[12px_1fr_auto] items-center gap-x-3">
+              <span className="h-2 w-2 rounded-full bg-positive" aria-hidden="true" />
+              <span className="text-fg-2">{s.name}</span>
+              <span className="tabular-nums text-muted">
+                {s.meta ? (
+                  <>
+                    <span className="mr-2 line-through decoration-muted/60">{s.was}</span>
+                    <span className="text-fg">{s.meta}</span>
+                  </>
+                ) : (
+                  "passed"
+                )}
+              </span>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-4 text-positive">✓ all stages passed</p>
+        <p className="mt-4 flex items-center gap-2 text-fg">
+          <span className="text-accent">❯</span>
+          <span className="inline-block h-4 w-2 bg-fg-2" aria-hidden="true" />
+        </p>
+      </div>
+    </div>
+  );
+}
+
+export default function Hero() {
+  return (
+    <section
+      id="home"
+      className="mx-auto flex min-h-[calc(100svh-56px)] max-w-[1120px] items-center px-6 py-16 md:px-8 lg:py-20"
+    >
+      <div className="grid w-full items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
+        <div>
+          <div className="mb-8 flex items-center gap-4">
             <Image
               src={personalInfo.avatar}
               alt={personalInfo.name}
-              width={280}
-              height={280}
-              className="relative z-10 w-full h-full object-cover object-top rounded-full border-[3px] border-[var(--bg-secondary)]"
-              style={{ boxShadow: "0 0 30px rgba(14, 165, 233, 0.3)" }}
+              width={56}
+              height={56}
+              className="h-14 w-14 rounded-full border border-line object-cover object-top"
               priority
             />
+            <div>
+              <p className="text-[15px] font-medium text-fg">{personalInfo.name}</p>
+              <p className="text-sm text-fg-2">
+                {personalInfo.role} · {personalInfo.location}
+              </p>
+            </div>
+          </div>
+
+          <h1 className="text-[40px] font-medium leading-[1.06] tracking-[-0.02em] text-fg md:text-[56px] md:tracking-[-0.03em]">
+            Production apps, and the pipelines and AI agents behind them
+          </h1>
+
+          <p className="mt-6 max-w-[36rem] text-lg leading-7 text-fg-2">
+            {personalInfo.experience} at BBD Software shipping React Native and React apps, and
+            owning the Azure DevOps CI/CD, app store releases and the AI agent that triages what
+            breaks in production.
+          </p>
+
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a
+              href="#contact"
+              className="inline-flex h-11 items-center justify-center rounded-[10px] bg-fg px-5 text-[15px] font-medium text-bg shadow-[inset_0_1px_0_rgba(255,255,255,0.5)] transition-[background-color,transform] duration-150 ease-out hover:bg-white active:scale-[0.98]"
+            >
+              Get in touch
+            </a>
+            <a
+              href="#projects"
+              className="inline-flex h-11 items-center justify-center rounded-[10px] border border-line bg-raised px-5 text-[15px] font-medium text-fg transition-[background-color,transform] duration-150 ease-out hover:bg-raised-hover active:scale-[0.98]"
+            >
+              View work
+            </a>
           </div>
         </div>
 
-        {/* Terminal Window */}
-        <div className="terminal-window text-left mb-6 sm:mb-8">
-          <div className="terminal-header">
-            <div className="flex gap-2">
-              <span className="terminal-btn close" />
-              <span className="terminal-btn minimize" />
-              <span className="terminal-btn maximize" />
-            </div>
-            <div className="flex-1 text-center font-mono text-xs sm:text-sm text-[var(--text-muted)]">
-              aman@portfolio:~
-            </div>
-          </div>
-          <div className="p-4 sm:p-6 font-mono text-xs sm:text-sm">
-            <div className="flex items-center gap-2 sm:gap-3 mb-2">
-              <span className="text-green-500 font-semibold">❯</span>
-              <span className="text-[var(--text-primary)]">{typedText}</span>
-              {!showOutput && <span className="w-2 h-[18px] bg-green-500 cursor-blink" />}
-            </div>
-
-            {showOutput && (
-              <div className="pl-4 sm:pl-6 space-y-1 animate-fadeIn">
-                <div className="flex flex-col sm:flex-row gap-1 sm:gap-4">
-                  <span className="text-cyan-400 sm:min-w-[100px]">name:</span>
-                  <span className="text-lg sm:text-xl font-bold gradient-text">{personalInfo.name}</span>
-                </div>
-                <div className="flex flex-col sm:flex-row gap-1 sm:gap-4">
-                  <span className="text-cyan-400 sm:min-w-[100px]">role:</span>
-                  <span className="text-[var(--text-secondary)]">{personalInfo.role}</span>
-                </div>
-                <div className="flex flex-col sm:flex-row gap-1 sm:gap-4">
-                  <span className="text-cyan-400 sm:min-w-[100px]">location:</span>
-                  <span className="text-[var(--text-secondary)]">{personalInfo.location}</span>
-                </div>
-                <div className="flex flex-col sm:flex-row gap-1 sm:gap-4">
-                  <span className="text-cyan-400 sm:min-w-[100px]">experience:</span>
-                  <span className="text-[var(--text-secondary)]">{personalInfo.experience}</span>
-                </div>
-                <div className="flex flex-col sm:flex-row gap-1 sm:gap-4">
-                  <span className="text-cyan-400 sm:min-w-[100px]">focus:</span>
-                  <div className="flex flex-wrap gap-2">
-                    {["React Native", "TypeScript", "Azure DevOps", "AI Agents"].map((tech) => (
-                      <span
-                        key={tech}
-                        className="px-2 py-0.5 bg-cyan-500/15 border border-cyan-500/30 rounded text-xs text-cyan-500"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {showOutput && (
-              <div className="flex items-center gap-2 sm:gap-3 mt-4">
-                <span className="text-green-500 font-semibold">❯</span>
-                <span className="w-2 h-[18px] bg-green-500 cursor-blink" />
-              </div>
-            )}
-          </div>
-        </div>
-
-        {/* Tagline */}
-        <p className="text-base sm:text-lg md:text-xl text-[var(--text-secondary)] mb-6 sm:mb-8 leading-relaxed px-2">
-          Shipping <span className="text-cyan-500 font-medium">production</span> web and mobile apps,
-          with the <span className="text-cyan-500 font-medium">CI/CD</span>,{" "}
-          <span className="text-cyan-500 font-medium">releases</span> and{" "}
-          <span className="text-cyan-500 font-medium">AI agents</span> behind them.
-        </p>
-
-        {/* CTA Buttons */}
-        <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-stretch sm:items-center px-4 sm:px-0">
-          <a
-            href="#contact"
-            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-cyan-500 via-cyan-400 to-teal-400 text-white font-medium hover:shadow-lg hover:shadow-cyan-500/30 transition-all duration-300 hover:-translate-y-0.5"
-          >
-            <span>Get in Touch</span>
-            <span>→</span>
-          </a>
-          <a
-            href="#projects"
-            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full border border-[var(--glass-border)] text-[var(--text-primary)] font-medium hover:bg-white/5 hover:border-cyan-500 transition-all duration-300"
-          >
-            <span>View Work</span>
-            <span>↓</span>
-          </a>
-        </div>
+        <Terminal />
       </div>
-
-      {/* Scroll Indicator */}
-      <div className="hidden sm:flex absolute bottom-24 md:bottom-32 left-1/2 -translate-x-1/2 flex-col items-center gap-3 text-[var(--text-muted)] text-xs bounce-animation">
-        <div className="w-6 h-10 border-2 border-[var(--text-muted)] rounded-xl relative">
-          <div className="absolute top-2 left-1/2 -translate-x-1/2 w-1 h-2 bg-[var(--text-muted)] rounded-full animate-scroll" />
-        </div>
-        <span>Scroll to explore</span>
-      </div>
-
-      <style jsx>{`
-        @keyframes fadeIn {
-          from { opacity: 0; }
-          to { opacity: 1; }
-        }
-        .animate-fadeIn {
-          animation: fadeIn 0.5s ease forwards;
-        }
-        @keyframes scroll {
-          0%, 100% { opacity: 1; transform: translateX(-50%) translateY(0); }
-          50% { opacity: 0; transform: translateX(-50%) translateY(12px); }
-        }
-        .animate-scroll {
-          animation: scroll 2s infinite;
-        }
-      `}</style>
     </section>
   );
 }

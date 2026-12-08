@@ -10,14 +10,7 @@ import Contact from "@/components/sections/Contact";
 export default function Home() {
   return (
     <>
-      {/* Background Effects */}
-      <div className="bg-grid" />
-      <div className="bg-gradient" />
-
-      {/* Navigation */}
       <Navigation />
-
-      {/* Main Content */}
       <main>
         <Hero />
         <About />
@@ -26,8 +19,6 @@ export default function Home() {
         <Projects />
         <Contact />
       </main>
-
-      {/* Footer */}
       <Footer />
     </>
   );
