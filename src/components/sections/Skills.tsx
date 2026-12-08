@@ -4,12 +4,13 @@ import { useInView } from "@/hooks/useInView";
 import { skills, additionalSkills } from "@/data/portfolio";
 
 const categoryConfig: Record<string, { icon: string; title: string }> = {
+  ai: { icon: "✦", title: "AI" },
   languages: { icon: "</>", title: "Languages" },
-  frontend: { icon: "□", title: "Frontend" },
-  backend: { icon: "⬡", title: "Backend" },
+  frontend: { icon: "□", title: "Frontend & Mobile" },
+  backend: { icon: "⬡", title: "Backend & Data" },
   database: { icon: "◎", title: "Database" },
   devops: { icon: "⚙", title: "DevOps & Cloud" },
-  monitoring: { icon: "~", title: "Monitoring" },
+  monitoring: { icon: "~", title: "Observability & Security" },
 };
 
 export default function Skills() {

@@ -25,15 +25,15 @@ export default function About() {
         <div className="glass-card p-5 sm:p-6 relative overflow-hidden">
           <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-cyan-500 via-cyan-400 to-teal-400" />
           <p className="text-base sm:text-lg text-[var(--text-primary)] mb-4">
-            I&apos;m a <strong>Software Engineer</strong> with over 2 years of experience building
-            and scaling production-grade web applications. Currently working at{" "}
+            I&apos;m a <strong>Full Stack + DevOps Engineer</strong> with 3+ years of experience
+            shipping production web and mobile apps. Currently working at{" "}
             <strong>BBD Software</strong> in Pune, India.
           </p>
           <p className="text-sm sm:text-base text-[var(--text-secondary)] mb-4">{objective}</p>
           <p className="text-sm sm:text-base text-[var(--text-secondary)]">
-            I thrive in Agile environments, love diving into production incidents to find root
-            causes, and constantly explore ways to improve developer productivity—including setting
-            up AI-assisted development workflows that have doubled team efficiency.
+            I like owning things end to end: from the first commit of a monorepo to the pipeline
+            that signs and ships it to the app stores, and the AI agent that triages what breaks in
+            production.
           </p>
         </div>
 

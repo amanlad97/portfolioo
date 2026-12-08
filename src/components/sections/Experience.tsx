@@ -4,17 +4,17 @@ import { useInView } from "@/hooks/useInView";
 import { experience } from "@/data/portfolio";
 
 const categoryIcons: Record<string, string> = {
-  frontend: "⚛️",
-  backend: "🔧",
-  observability: "📈",
-  innovation: "🤖",
+  ai: "🤖",
+  devops: "⚙️",
+  platform: "📱",
+  web: "🌐",
 };
 
 const categoryTitles: Record<string, string> = {
-  frontend: "Frontend Excellence",
-  backend: "Backend & APIs",
-  observability: "Observability & Production",
-  innovation: "Innovation",
+  ai: "AI Engineering",
+  devops: "DevOps & Release Engineering",
+  platform: "Investment Platform (Leading Bank)",
+  web: "Trade Finance Portal",
 };
 
 export default function Experience() {

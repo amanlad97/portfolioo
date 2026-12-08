@@ -83,7 +83,7 @@ export default function Hero() {
                 <div className="flex flex-col sm:flex-row gap-1 sm:gap-4">
                   <span className="text-cyan-400 sm:min-w-[100px]">focus:</span>
                   <div className="flex flex-wrap gap-2">
-                    {["React", "TypeScript", "Go", "Spring Boot"].map((tech) => (
+                    {["React Native", "TypeScript", "Azure DevOps", "AI Agents"].map((tech) => (
                       <span
                         key={tech}
                         className="px-2 py-0.5 bg-cyan-500/15 border border-cyan-500/30 rounded text-xs text-cyan-500"
@@ -107,10 +107,10 @@ export default function Hero() {
 
         {/* Tagline */}
         <p className="text-base sm:text-lg md:text-xl text-[var(--text-secondary)] mb-6 sm:mb-8 leading-relaxed px-2">
-          Building <span className="text-cyan-500 font-medium">production-grade</span> web applications
-          with focus on <span className="text-cyan-500 font-medium">performance</span>,{" "}
-          <span className="text-cyan-500 font-medium">observability</span> and{" "}
-          <span className="text-cyan-500 font-medium">reliability</span>.
+          Shipping <span className="text-cyan-500 font-medium">production</span> web and mobile apps,
+          with the <span className="text-cyan-500 font-medium">CI/CD</span>,{" "}
+          <span className="text-cyan-500 font-medium">releases</span> and{" "}
+          <span className="text-cyan-500 font-medium">AI agents</span> behind them.
         </p>
 
         {/* CTA Buttons */}

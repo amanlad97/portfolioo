@@ -2,9 +2,9 @@
 
 export const personalInfo = {
   name: "Aman Lad",
-  role: "Software Engineer",
+  role: "Full Stack + DevOps Engineer",
   location: "Goa, India",
-  experience: "2+ years",
+  experience: "3+ years",
   email: "aman.lad.dev@gmail.com",
   github: "https://github.com/amanlad97",
   linkedin: "https://www.linkedin.com/in/aman-lad-b2736a202",
@@ -14,23 +14,26 @@ export const personalInfo = {
 };
 
 export const seoConfig = {
-  title: "Aman Lad | Software Engineer",
+  title: "Aman Lad | Full Stack + DevOps Engineer",
   description:
-    "Software Engineer with 2+ years of experience building production-grade web applications. Specialized in React, TypeScript, Go and Spring Boot.",
+    "Full Stack + DevOps Engineer with 3+ years shipping production web and mobile apps. Builds Generative AI agents on Azure AI Foundry and owns Azure DevOps CI/CD and Expo EAS release pipelines.",
   keywords: [
-    "Software Engineer",
-    "React Developer",
-    "TypeScript",
-    "Go Developer",
-    "Spring Boot",
     "Full Stack Developer",
+    "DevOps Engineer",
+    "React Native Developer",
+    "Software Engineer",
+    "Azure DevOps",
+    "Generative AI",
+    "AI Agents",
+    "GraphQL",
+    "TypeScript",
     "Aman Lad",
   ],
   ogImage: "/og-image.png",
   siteUrl: "https://www.amanlad.world",
 };
 
-export const objective = `Software Engineer with 2+ years of experience building and scaling production-grade web applications. Specialized in React, TypeScript, Go (BFF) and Spring Boot with strong focus on performance optimization, observability and production reliability.`;
+export const objective = `I build Generative AI agents on Azure AI Foundry and AI-driven development workflows (Claude Code, Context7 MCP, Figma MCP), and I own Azure DevOps CI/CD, mobile release pipelines (Expo EAS), and container deployments to Azure Container Apps. Core stack: React Native, React, TypeScript, GraphQL, Node.js and Go.`;
 
 export const education = {
   degree: "Bachelor of Engineering in Computer Engineering",
@@ -47,105 +50,106 @@ export const experience = [
     duration: "July 2023 – Present",
     location: "Pune, Maharashtra",
     highlights: {
-      frontend: [
-        "Architected and delivered a large suite of highly optimized React components and pages",
-        "Introduced lazy routing, reducing initial bundle size by 95%",
-        "Refactored asset handling using SVGR, reducing backend calls by 25–30%",
-        "Built and shipped a production React Native app for Android and iOS with real-time data updates",
-        "Integrated GraphQL subscriptions / WebSockets to stream live data to the mobile client",
-        "Integrated iiDENTIFii’s mobile SDK for face detection and biometric authentication",
-        "Wrote and maintained Jest unit tests for UI stability and CI/CD support",
+      ai: [
+        "Built an **AI support-triage agent** solo on Azure AI Foundry + Azure Container Apps that **replaced L2 support**",
+        "L1 staff chat with it; it pulls Dynatrace RUM logs and trace IDs to size user impact, sets severity and routes Azure DevOps tickets to the owning team",
+        "**95% accuracy** over **3,000 automated, code-based evals** (triage, severity, routing, hallucination, prompt-injection resistance); investigation time cut from hours to seconds",
+        "Architected the team's AI-driven dev environment with **Claude Code** (hooks, skills, subagents, context files), **Context7 MCP** for up-to-date library docs, and **Figma MCP** design-to-code",
+        "Screen builds dropped from **4–5 days to a couple of hours**; new joiners shipped PRs within days, and other teams adopted the setup",
+        "Core member of the company AI Special Interest Group",
       ],
-      backend: [
-        "Developed and optimized Go-based BFF REST APIs with structured error handling",
-        "Gained hands-on experience with Java Spring Boot microservices",
-        "Designed RESTful APIs with input validation and consistent response contracts",
-        "Built production GraphQL APIs using Apollo Server",
-        "Integrated Apollo Client caching and state management",
-        "Implemented GraphQL subscriptions for real-time features",
-        "Optimized schema and resolvers for performance and scalability",
+      devops: [
+        "Owned **Azure DevOps CI/CD**: reusable multi-stage YAML pipeline templates, secret scanning, and lint / TypeScript / audit / Expo Doctor quality gates",
+        "Deployed **GraphQL BFF** containers (Docker) to **Azure Container Apps** via Azure Container Registry; Nginx for web",
+        "Automated mobile releases with **Expo EAS Build**: code signing, App Store, Google Play and Huawei AppGallery releases, dev / staging / prod configs, version bumps and OTA updates",
+        "Cut app build time from **50 to 30 minutes** with parallel jobs, fewer redundant steps and Microsoft-hosted macOS agents",
+        "Set up **Dynatrace** RUM, logs, metrics and distributed tracing via **OpenTelemetry**, with deploy and incident alerts",
       ],
-      observability: [
-        "Investigated and resolved production incidents, DLQ failures, and data inconsistencies",
-        "Integrated Faro for frontend monitoring, reducing investigation time by 30–40%",
-        "Configured Adobe Analytics for user behavior tracking and product insights",
+      platform: [
+        "**Sole founding engineer** of a leading bank's investment app: Turborepo + pnpm monorepo, GraphQL BFF, React Native app and a Storybook / Material UI component library",
+        "Onboarded a team of **10–13 engineers**; live on iOS, Android, Huawei and web",
+        "Implemented **certificate pinning** and **PKCE** authentication with Keycloak; integrated Intercom",
       ],
-      innovation: [
-        "Set up AI-assisted development with Claude Code, improving productivity by 2×",
-        "Applied context engineering to build a stable AI understanding of a production codebase using Claude Code",
-        "Designed a persistent context layer and guardrails to prevent context drift and unsafe AI edits",
-        "Integrated Context7 to ensure AI changes aligned with latest documentation and APIs",
-        "Used GSD (Get Shit Done) to orchestrate scoped, goal-driven AI tasks with strict execution boundaries",
+      web: [
+        "Owned React frontend features end to end; lazy loading cut initial bundle size by **95%**",
+        "Moved assets to SVGR, cutting backend asset calls by **25–30%**",
+        "Set up **Grafana Faro** observability, cutting production debugging from hours to **20–30 minutes**; integrated Adobe Analytics",
+        "Maintained Go BFF APIs on AWS S3, resolved DLQ failures and PostgreSQL production incidents, and fixed bugs in Spring Boot microservices",
       ],
     },
     techStack: [
+      "React Native",
       "React",
       "TypeScript",
+      "GraphQL",
+      "Azure AI Foundry",
+      "Azure DevOps",
+      "Expo EAS",
+      "Docker",
       "Go",
-      "Spring Boot",
-      "PostgreSQL",
-      "Grafana",
-      "Jest",
+      "Dynatrace",
     ],
   },
 ];
 
 export const skills = {
-  languages: [
-    { name: "JavaScript (ES6+)", level: 95 },
-    { name: "TypeScript", level: 90 },
-    { name: "Go", level: 75 },
-    { name: "Python", level: 70 },
-    { name: "Java", level: 65 },
-  ],
-  frontend: [
-    { name: "React", level: 95 },
-    { name: "Next.js", level: 80 },
-    { name: "Tailwind CSS", level: 90 },
-    { name: "Material UI", level: 85 },
-  ],
-  backend: [
-    { name: "Node.js / Express", level: 85 },
-    { name: "Spring Boot", level: 65 },
-    { name: "REST APIs", level: 90 },
-    { name: "WebSocket", level: 80 },
-  ],
-  database: [
-    { name: "PostgreSQL", level: 85 },
-    { name: "MongoDB", level: 75 },
-    { name: "Prisma ORM", level: 80 },
-    { name: "Firebase", level: 70 },
+  ai: [
+    { name: "Azure AI Foundry / AI Agents", level: 85 },
+    { name: "LLM Evals", level: 85 },
+    { name: "Claude Code / Context7 MCP", level: 90 },
+    { name: "Figma MCP", level: 85 },
   ],
   devops: [
-    { name: "Docker", level: 80 },
-    { name: "AWS", level: 70 },
-    { name: "CI/CD (Jenkins/GitHub Actions)", level: 75 },
+    { name: "Azure DevOps CI/CD", level: 90 },
+    { name: "Expo EAS Build & Releases", level: 85 },
+    { name: "Docker / Azure Container Apps", level: 85 },
     { name: "Nginx", level: 70 },
   ],
+  languages: [
+    { name: "TypeScript", level: 90 },
+    { name: "JavaScript (ES6+)", level: 95 },
+    { name: "Go", level: 75 },
+    { name: "SQL", level: 75 },
+  ],
+  frontend: [
+    { name: "React Native / Expo", level: 90 },
+    { name: "React", level: 95 },
+    { name: "Next.js", level: 80 },
+    { name: "Storybook / Material UI", level: 85 },
+  ],
+  backend: [
+    { name: "GraphQL", level: 90 },
+    { name: "Node.js / Express", level: 85 },
+    { name: "PostgreSQL / Prisma", level: 80 },
+    { name: "WebSockets", level: 80 },
+  ],
   monitoring: [
-    { name: "Grafana", level: 85 },
-    { name: "Faro", level: 80 },
-    { name: "Adobe Analytics", level: 75 },
-    { name: "Loki", level: 70 },
+    { name: "Dynatrace", level: 85 },
+    { name: "OpenTelemetry", level: 80 },
+    { name: "Grafana Faro", level: 80 },
+    { name: "Cert Pinning / PKCE (Keycloak)", level: 80 },
   ],
 };
 
 export const additionalSkills = [
-  "Chart.js",
-  "Axios",
-  "Recoil",
-  "JWT",
-  "NextAuth",
-  "Zod",
-  "Bcrypt",
-  "PM2",
   "Turborepo",
+  "pnpm",
+  "Azure Container Registry",
+  "AWS (S3)",
+  "Spring Boot",
+  "Redis",
+  "MongoDB",
+  "Firebase",
+  "Tailwind CSS",
+  "Redux",
+  "JWT",
   "LangChain",
-  "scikit-learn",
-  "NumPy",
-  "Pandas",
-  "Jira",
-  "Confluence",
+  "GitHub Copilot",
+  "Intercom",
+  "Adobe Analytics",
+  "Loki",
+  "Linux",
+  "Agile / Scrum",
 ];
 
 export const projects = [
@@ -191,10 +195,10 @@ export const projects = [
 ];
 
 export const stats = [
+  { icon: "🤖", value: "95%", label: "AI Agent Accuracy (3,000 Evals)" },
   { icon: "⚡", value: "95%", label: "Bundle Size Reduction" },
-  { icon: "📊", value: "30%", label: "Fewer Backend Calls" },
-  { icon: "🔍", value: "40%", label: "Faster Issue Resolution" },
-  { icon: "🚀", value: "2×", label: "Developer Productivity" },
+  { icon: "🚀", value: "50→30 min", label: "App Build Time" },
+  { icon: "🎨", value: "Days→Hours", label: "Screen Builds with AI" },
 ];
 
 export const navItems = [
