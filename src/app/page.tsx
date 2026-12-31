@@ -9,6 +9,7 @@ import {
 } from "@/data/portfolio";
 import Clock from "@/components/Clock";
 import Areas from "@/components/Areas";
+import Avatar from "@/components/Avatar";
 
 const job = experience[0];
 
@@ -83,11 +84,14 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="flex flex-1 items-center py-16">
+        <div className="flex flex-1 flex-col justify-center gap-8 py-16">
+          <Avatar className="rise h-36 w-36 md:hidden" />
           <h1
-            className="rise text-[clamp(2.75rem,8vw,8.5rem)] font-medium leading-[0.88] tracking-[-0.055em]"
+            className="rise relative text-[clamp(2.75rem,8vw,8.5rem)] font-medium leading-[0.88] tracking-[-0.055em]"
             style={{ "--i": 1 } as React.CSSProperties}
           >
+            {/* sits beside the two short lines, sized in ems so it scales with the type */}
+            <Avatar className="absolute bottom-[0.95em] right-0 hidden h-[2.3em] w-[2.3em] md:block" />
             Web &amp; mobile apps<span className="text-accent">.</span>
             <br />
             AI agents<span className="text-accent">.</span>

@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en" data-resolution="square">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /* Aman, illustrated from public/avatar.png. Transparent ground so it sits on the site. */
+      :root {
+        --cream: #efece6;
+        --accent: #ff5b1f;
+        --ink: #0c0c0b;
+        --skin: #b47a50;
+        --skin-shade: #96603b;
+        --hair: #151413;
+        --shirt: #1f2536;
+        --shirt-shade: #171c2a;
+        --frame: #c3c8cf;
+        --line: #120d0a;
+        --skin-line: #7a4a2c;
+        --shirt-line: #10141f;
+        --hair-hi: #34312e;
+        --beard: #1c1917;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1080px;
+        overflow: hidden;
+        background: transparent;
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1080px;
+      }
+      #stage {
+        position: absolute;
+        inset: 0;
+      }
+      #stage svg {
+        width: 1080px;
+        height: 1080px;
+        display: block;
+      }
+      .bubble-text {
+        font-family: "Inter", sans-serif;
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="avatar"
+      data-start="0"
+      data-duration="6"
+      data-width="1080"
+      data-height="1080"
+    >
+      <div id="stage" class="clip" data-start="0" data-duration="6" data-track-index="0" data-track-kind="graphics">
+        <svg viewBox="0 0 1080 1080" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <clipPath id="disc-clip">
+              <circle cx="540" cy="560" r="470" />
+            </clipPath>
+            <clipPath id="lens-clip">
+              <rect x="420" y="430" width="106" height="72" rx="14" />
+              <rect x="554" y="430" width="106" height="72" rx="14" />
+            </clipPath>
+          </defs>
+
+          <!-- cream disc behind the bust -->
+          <circle cx="540" cy="560" r="470" fill="var(--cream)" />
+
+          <g clip-path="url(#disc-clip)">
+            <!-- whole body breathes -->
+            <g id="body" stroke="var(--line)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+              <!-- torso with shoulder shading -->
+              <path d="M210 1080 C214 898 296 806 430 774 L650 774 C784 806 866 898 870 1080 Z" fill="var(--shirt)" />
+              <path d="M650 774 C784 806 866 898 870 1080 L760 1080 C752 950 720 860 650 800 Z" fill="var(--shirt-shade)" stroke="none" />
+              <path d="M318 1080 C322 968 344 892 392 838" fill="none" stroke="var(--shirt-line)" stroke-width="5" />
+              <path d="M540 846 L540 1080" stroke="var(--shirt-line)" />
+              <path d="M592 904 L708 904 L708 1004 L650 1018 L592 1004 Z" fill="none" stroke="var(--shirt-line)" />
+              <circle cx="554" cy="910" r="6" fill="#3d3a55" stroke="none" />
+              <circle cx="554" cy="1000" r="6" fill="#3d3a55" stroke="none" />
+
+              <!-- neck, shadowed under the jaw -->
+              <path d="M486 640 L486 790 L540 846 L594 790 L594 640 Z" fill="var(--skin)" />
+              <path d="M486 640 L594 640 L594 712 C566 730 514 730 486 712 Z" fill="var(--skin-shade)" stroke="none" />
+              <!-- collar points -->
+              <path d="M470 756 L540 846 L498 884 L424 788 Z" fill="var(--shirt)" />
+              <path d="M610 756 L540 846 L582 884 L656 788 Z" fill="var(--shirt)" />
+
+              <!-- head leads every move -->
+              <g id="head">
+                <!-- ears -->
+                <path d="M398 444 C372 436 366 474 374 498 C380 516 394 522 404 518 Z" fill="var(--skin-shade)" />
+                <path d="M682 444 C708 436 714 474 706 498 C700 516 686 522 676 518 Z" fill="var(--skin-shade)" />
+                <path d="M388 466 C384 480 388 494 396 502" fill="none" stroke-width="4" />
+                <path d="M692 466 C696 480 692 494 684 502" fill="none" stroke-width="4" />
+
+                <!-- face: angular jaw -->
+                <path
+                  d="M398 430 C398 312 470 258 540 258 C610 258 682 312 682 430 C682 520 664 588 620 640 L562 680 C548 688 532 688 518 680 L460 640 C416 588 398 520 398 430 Z"
+                  fill="var(--skin)"
+                />
+                <!-- cheek and temple shading, light from the left -->
+                <path d="M682 430 C682 520 664 588 620 640 L600 600 C640 560 652 500 650 430 C648 360 630 316 600 290 C650 312 682 360 682 430 Z" fill="var(--skin-shade)" stroke="none" opacity="0.75" />
+
+                <!-- full beard with sideburns, cleanly edged along the cheek -->
+                <path
+                  d="M398 446 L414 446 C416 520 432 566 458 592 C480 574 510 566 540 566 C570 566 600 574 622 592 C648 566 664 520 666 446 L682 446 C682 540 664 602 622 650 C598 678 570 704 540 706 C510 704 482 678 458 650 C416 602 398 540 398 446 Z"
+                  fill="var(--beard)"
+                />
+                <!-- moustache -->
+                <path d="M470 602 C490 576 590 576 610 602 L592 608 C574 598 556 596 540 598 C524 596 506 598 488 608 Z" fill="var(--hair)" stroke="none" />
+                <!-- soul patch -->
+                <path d="M528 646 L552 646 L540 664 Z" fill="var(--hair)" stroke="none" />
+                <!-- beard texture -->
+                <g stroke="var(--hair-hi)" stroke-width="4" fill="none">
+                  <path d="M470 640 Q478 656 490 664" />
+                  <path d="M610 640 Q602 656 590 664" />
+                  <path d="M528 676 Q540 684 552 676" />
+                </g>
+                <!-- lower lip -->
+                <path d="M510 624 Q540 618 570 624 Q560 646 540 648 Q520 646 510 624 Z" fill="#8a5236" stroke="none" />
+                <!-- mouth -->
+                <path id="mouth" d="M512 626 Q540 636 568 626" stroke="#4a2a19" stroke-width="6" fill="none" />
+                <!-- nose -->
+                <path d="M546 472 L530 540 L540 548 M540 548 Q552 552 560 542" fill="none" stroke="var(--skin-line)" stroke-width="5" />
+
+                <!-- eyes: almond, defined upper lid -->
+                <clipPath id="eye-l-clip"><path d="M446 470 Q474 438 504 462 Q480 490 446 470 Z" /></clipPath>
+                <clipPath id="eye-r-clip"><path d="M634 470 Q606 438 576 462 Q600 490 634 470 Z" /></clipPath>
+                <g id="eye-l" stroke="none">
+                  <path d="M446 470 Q474 438 504 462 Q480 490 446 470 Z" fill="#fbf8f2" />
+                  <g clip-path="url(#eye-l-clip)">
+                    <circle class="iris" cx="477" cy="465" r="14" fill="#3b281b" />
+                    <circle class="iris" cx="477" cy="465" r="6" fill="#120c08" />
+                  </g>
+                  <circle cx="483" cy="461" r="3.5" fill="#fff" />
+                  <path d="M442 468 Q474 434 508 460" fill="none" stroke="var(--hair)" stroke-width="7" stroke-linecap="round" />
+                </g>
+                <g id="eye-r" stroke="none">
+                  <path d="M634 470 Q606 438 576 462 Q600 490 634 470 Z" fill="#fbf8f2" />
+                  <g clip-path="url(#eye-r-clip)">
+                    <circle class="iris" cx="607" cy="465" r="14" fill="#3b281b" />
+                    <circle class="iris" cx="607" cy="465" r="6" fill="#120c08" />
+                  </g>
+                  <circle cx="613" cy="461" r="3.5" fill="#fff" />
+                  <path d="M638 468 Q606 434 572 460" fill="none" stroke="var(--hair)" stroke-width="7" stroke-linecap="round" />
+                </g>
+                <!-- angular brows, a little focused -->
+                <path id="brow-l" d="M434 424 L470 406 L516 416 L512 428 L470 420 L438 432 Z" fill="var(--hair)" stroke="none" />
+                <path id="brow-r" d="M646 424 L610 406 L564 416 L568 428 L610 420 L642 432 Z" fill="var(--hair)" stroke="none" />
+
+                <!-- glasses: thin clear frames -->
+                <g id="glasses" stroke="var(--frame)" stroke-width="10">
+                  <rect x="420" y="430" width="106" height="72" rx="14" fill="rgba(255,255,255,0.10)" />
+                  <rect x="554" y="430" width="106" height="72" rx="14" fill="rgba(255,255,255,0.10)" />
+                  <path d="M526 456 Q540 446 554 456" fill="none" />
+                  <path d="M420 448 L396 442" />
+                  <path d="M660 448 L684 442" />
+                  <g clip-path="url(#lens-clip)" stroke="none">
+                    <g id="glint"><rect x="330" y="380" width="30" height="180" fill="rgba(255,255,255,0.7)" transform="rotate(25 345 470)" /></g>
+                  </g>
+                </g>
+
+                <!-- hair: swept, angular strands -->
+                <path
+                  d="M384 456 C366 380 372 304 420 264 L406 246 L448 242 C472 210 522 196 562 200 L590 170 L604 206 C656 210 704 246 716 300 L732 302 L716 334 C726 374 714 424 702 456 C696 414 682 386 662 368 L654 398 L630 362 L606 390 L594 354 L560 386 L550 348 L512 378 L504 344 L470 372 L464 338 C430 354 402 394 384 456 Z"
+                  fill="var(--hair)"
+                />
+                <path d="M468 256 Q492 240 518 234" fill="none" stroke="var(--hair-hi)" stroke-width="6" />
+                <path d="M592 230 Q620 234 642 250" fill="none" stroke="var(--hair-hi)" stroke-width="6" />
+                <path d="M424 326 Q432 306 448 296" fill="none" stroke="var(--hair-hi)" stroke-width="5" />
+              </g>
+            </g>
+
+            <!-- waving arm rises from the bottom of the disc -->
+            <g id="arm" stroke="var(--line)" stroke-width="5" stroke-linejoin="round">
+              <path d="M760 1120 L800 860 L880 870 L860 1120 Z" fill="var(--skin)" />
+              <path d="M740 1120 L760 980 L880 990 L880 1120 Z" fill="var(--shirt)" />
+              <g id="hand">
+                <rect x="776" y="740" width="112" height="132" rx="44" fill="var(--skin)" />
+                <rect x="770" y="676" width="26" height="96" rx="13" fill="var(--skin)" />
+                <rect x="800" y="660" width="26" height="104" rx="13" fill="var(--skin)" />
+                <rect x="830" y="664" width="26" height="100" rx="13" fill="var(--skin)" />
+                <rect x="860" y="684" width="24" height="86" rx="12" fill="var(--skin)" />
+                <rect x="740" y="776" width="60" height="26" rx="13" fill="var(--skin)" transform="rotate(-35 770 789)" />
+              </g>
+            </g>
+          </g>
+
+          <!-- speech bubbles sit above the disc -->
+          <g id="hi">
+            <path d="M770 170 H950 Q990 170 990 210 V290 Q990 330 950 330 H840 L800 372 L806 330 H770 Q730 330 730 290 V210 Q730 170 770 170 Z" fill="var(--ink)" />
+            <text x="790" y="286" class="bubble-text" font-size="104" fill="var(--cream)" letter-spacing="-4">hi</text>
+            <rect x="898" y="262" width="24" height="24" fill="var(--accent)" />
+          </g>
+          <g id="code">
+            <path d="M140 210 H320 Q360 210 360 250 V330 Q360 370 320 370 H270 L276 412 L236 370 H140 Q100 370 100 330 V250 Q100 210 140 210 Z" fill="var(--accent)" />
+            <text x="132" y="322" class="bubble-text" font-size="84" fill="var(--ink)" letter-spacing="-2">&lt;/&gt;</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      // starting state; frame 0 and frame 6.0 match, so the loop is seamless
+      gsap.set("#arm", { y: 460 });
+      gsap.set("#hand", { svgOrigin: "830 870", rotation: 0 });
+      gsap.set("#head", { svgOrigin: "540 700", rotation: 0 });
+      gsap.set("#hi", { svgOrigin: "800 372", scale: 0, opacity: 0 });
+      gsap.set("#code", { svgOrigin: "250 412", scale: 0, opacity: 0 });
+      gsap.set(["#eye-l", "#eye-r"], { scaleY: 1 });
+      gsap.set("#eye-l", { svgOrigin: "474 466" });
+      gsap.set("#eye-r", { svgOrigin: "605 466" });
+
+      // breathing: two slow cycles
+      tl.to("#body", { y: -8, duration: 1.5, ease: "sine.inOut" }, 0)
+        .to("#body", { y: 0, duration: 1.5, ease: "sine.inOut" }, 1.5)
+        .to("#body", { y: -8, duration: 1.5, ease: "sine.inOut" }, 3)
+        .to("#body", { y: 0, duration: 1.5, ease: "sine.inOut" }, 4.5);
+
+      // blink at 0.7 and 4.9 (left eye trails by a frame)
+      [0.7, 4.9].forEach((t) => {
+        tl.to("#eye-r", { scaleY: 0.08, duration: 0.07, ease: "power2.in" }, t)
+          .to("#eye-r", { scaleY: 1, duration: 0.1, ease: "power2.out" }, t + 0.07)
+          .to("#eye-l", { scaleY: 0.08, duration: 0.07, ease: "power2.in" }, t + 0.03)
+          .to("#eye-l", { scaleY: 1, duration: 0.1, ease: "power2.out" }, t + 0.1);
+      });
+
+      // the wave: head tilts first, brows lift, then the arm arrives
+      tl.to("#head", { rotation: -4, duration: 0.45, ease: "back.out(2)" }, 1.0)
+        .to(["#brow-l", "#brow-r"], { y: -8, duration: 0.25, ease: "power2.out", stagger: 0.04 }, 1.05)
+        .to("#mouth", { attr: { d: "M508 622 Q540 644 572 622" }, duration: 0.3, ease: "power2.out" }, 1.1)
+        .to("#arm", { y: -20, duration: 0.45, ease: "back.out(1.6)" }, 1.15)
+        .to("#arm", { y: 0, duration: 0.2, ease: "sine.out" }, 1.6);
+      const wave = [-16, 12, -14, 10, -8, 0];
+      wave.forEach((deg, i) => {
+        tl.to("#hand", { rotation: deg, duration: 0.2, ease: "sine.inOut" }, 1.5 + i * 0.2);
+      });
+      tl.to("#hi", { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(2.2)" }, 1.4)
+        .to("#hi", { scale: 0, opacity: 0, duration: 0.22, ease: "power2.in" }, 3.0)
+        .to("#arm", { y: 460, duration: 0.45, ease: "power2.in" }, 2.85)
+        .to("#head", { rotation: 0, duration: 0.6, ease: "sine.inOut" }, 2.9)
+        .to(["#brow-l", "#brow-r"], { y: 0, duration: 0.35, ease: "sine.inOut", stagger: 0.05 }, 3.0);
+
+      // glasses catch the light
+      tl.fromTo("#glint", { x: 0 }, { x: 420, duration: 0.55, ease: "power1.inOut" }, 3.55);
+
+      // eyes glance to the code bubble, then back
+      tl.to(".iris", { x: -7, y: -3, duration: 0.25, ease: "power2.out" }, 3.9)
+        .to("#code", { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(2.2)" }, 4.0)
+        .to("#code", { scale: 0, opacity: 0, duration: 0.22, ease: "power2.in" }, 5.25)
+        .to(".iris", { x: 0, y: 0, duration: 0.3, ease: "sine.inOut" }, 5.3)
+        .to("#mouth", { attr: { d: "M512 626 Q540 636 568 626" }, duration: 0.4, ease: "sine.inOut" }, 5.3);
+
+      // pad to exactly 6s
+      tl.to({}, { duration: 0.001 }, 5.999);
+
+      window.__timelines["avatar"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

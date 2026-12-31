@@ -57,3 +57,7 @@ temp/
 
 # Claude
 .claude/
+# hyperframes working files
+/video/**/.hyperframes/
+/video/**/renders/
+/video/**/.thumbnails/
